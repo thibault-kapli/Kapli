@@ -136,7 +136,7 @@ window.function = function (html, fileName, format, zoom, orientation, margin, b
 	  <style>${customCSS}</style>
 	  <div class="main">
 	  <div class="header">
-		<button class="button" id="download">Download</button>
+		<button class="button" id="download">Téléchargement</button>
 	  </div>
 	  <div id="content">${html}</div>
 	  </div>
@@ -163,7 +163,7 @@ window.function = function (html, fileName, format, zoom, orientation, margin, b
 		}
 		};
 		html2pdf().set(opt).from(element).toPdf().get('pdf').then(function(pdf) {
-		button.innerText = 'Done 🎉';
+		button.innerText = 'Fait 🎉';
 		button.className = 'done';
 		setTimeout(function() { 
 		  button.innerText = 'Download';
