@@ -1,7 +1,7 @@
 Installation
 Lien du code : Dans une colonne Experimental Code, collez l'URL de votre page GitHub Pages :
 
-https://gabinkapli.github.io/Kapli/ 
+https://thibault-kapli.github.io/Kapli/
 
 Affichage : Dans l'écran de configuration de votre interface Glide, ajoutez un composant Web-embed.
 
