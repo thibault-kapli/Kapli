@@ -1,10 +1,10 @@
-# Loqode
-### HTML to PDF Glide Plugin
+Installation
+Lien du code : Dans une colonne Experimental Code, collez l'URL de votre page GitHub Pages :
 
-This plugin allows you to preview and save HTML as PDFs. 
+https://gabinkapli.github.io/Kapli/ 
 
-1. In an experimental code column, paste the following URL: https://loqode.github.io/html2pdf
-2. Then on your layout screen, add a web-embed component and select this column as the source.
-3. Viola!
+Affichage : Dans l'écran de configuration de votre interface Glide, ajoutez un composant Web-embed.
 
-If you want to level-up your Glide skills for free, head to [Loqode.com](https://loqode.com).  🚀
+Source : Sélectionnez la colonne "Experimental Code" que vous venez de créer comme source du composant.
+
+Terminé ! Votre bouton de téléchargement Kapli apparaîtra sur votre page.
