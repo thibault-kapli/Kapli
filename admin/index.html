@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration | Kapli</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div id="login-view" class="container">
+    <div class="card login-card">
+      <h2 class="text-center">Administration Kapli</h2>
+      <p class="text-muted text-center">Connectez-vous pour gérer les rendez-vous.</p>
+      <div id="login-alert"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <input type="password" id="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Se connecter</button>
+      </form>
+      <p class="text-muted text-center mt-2" style="font-size:0.85rem;">
+        Mot de passe par défaut : <code>kapli2026</code> — changez-le après la première connexion.
+      </p>
+      <p class="text-center mt-1"><a href="../index.html">← Retour au site</a></p>
+    </div>
+  </div>
+
+  <div id="admin-view" class="admin-layout hidden">
+    <aside class="admin-sidebar">
+      <a href="../index.html" class="logo" style="display:block;margin-bottom:2rem;">
+        Kapli
+        <span>Administration</span>
+      </a>
+      <nav id="admin-nav">
+        <button type="button" data-panel="dashboard" class="active">Tableau de bord</button>
+        <button type="button" data-panel="appointments">Rendez-vous</button>
+        <button type="button" data-panel="availability">Disponibilités</button>
+        <button type="button" data-panel="settings">Paramètres</button>
+      </nav>
+      <button type="button" class="btn btn-secondary btn-sm mt-2" id="btn-logout" style="width:100%">Déconnexion</button>
+    </aside>
+
+    <main class="admin-main">
+      <div id="admin-alert"></div>
+
+      <!-- Dashboard -->
+      <section id="panel-dashboard" class="admin-panel">
+        <h2>Tableau de bord</h2>
+        <div class="stats-grid" id="stats-grid"></div>
+        <h3>Prochains rendez-vous</h3>
+        <div class="table-wrap" id="upcoming-table"></div>
+      </section>
+
+      <!-- Appointments -->
+      <section id="panel-appointments" class="admin-panel hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+          <h2 style="margin:0">Tous les rendez-vous</h2>
+          <div style="display:flex;gap:0.5rem;">
+            <select id="filter-status">
+              <option value="">Tous les statuts</option>
+              <option value="pending">En attente</option>
+              <option value="confirmed">Confirmés</option>
+              <option value="completed">Terminés</option>
+              <option value="cancelled">Annulés</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export">Exporter JSON</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="appointments-table"></div>
+      </section>
+
+      <!-- Availability -->
+      <section id="panel-availability" class="admin-panel hidden">
+        <h2>Gestion des disponibilités</h2>
+        <div class="card mb-2">
+          <h3>Bloquer une journée entière</h3>
+          <div style="display:flex;gap:1rem;align-items:end;flex-wrap:wrap;">
+            <div class="form-group" style="margin:0;flex:1;min-width:200px;">
+              <label for="block-date">Date à bloquer</label>
+              <input type="date" id="block-date">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-block-date">Bloquer</button>
+          </div>
+          <div id="blocked-dates-list" class="mt-1"></div>
+        </div>
+        <div class="card">
+          <h3>Bloquer un créneau spécifique</h3>
+          <div style="display:flex;gap:1rem;align-items:end;flex-wrap:wrap;">
+            <div class="form-group" style="margin:0;">
+              <label for="block-slot-date">Date</label>
+              <input type="date" id="block-slot-date">
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="block-slot-time">Heure</label>
+              <input type="time" id="block-slot-time" step="900">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-block-slot">Bloquer</button>
+          </div>
+          <div id="blocked-slots-list" class="mt-1"></div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="panel-settings" class="admin-panel hidden">
+        <h2>Paramètres</h2>
+        <div class="card mb-2">
+          <h3>Horaires de travail</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hours-start">Début</label>
+              <input type="time" id="hours-start" value="10:00">
+            </div>
+            <div class="form-group">
+              <label for="hours-end">Fin</label>
+              <input type="time" id="hours-end" value="19:00">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Jours travaillés</label>
+            <div id="working-days" style="display:flex;flex-wrap:wrap;gap:1rem;"></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-save-hours">Enregistrer les horaires</button>
+        </div>
+        <div class="card mb-2">
+          <h3>Changer le mot de passe</h3>
+          <div class="form-group">
+            <label for="new-password">Nouveau mot de passe</label>
+            <input type="password" id="new-password" minlength="6">
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-change-password">Mettre à jour</button>
+        </div>
+        <div class="card">
+          <h3>Import / Export des données</h3>
+          <p class="text-muted">Exportez vos rendez-vous pour sauvegarde, ou importez une sauvegarde précédente.</p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-all">Exporter tout</button>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              Importer JSON
+              <input type="file" id="import-file" accept=".json" hidden>
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

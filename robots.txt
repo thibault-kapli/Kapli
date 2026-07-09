@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://thibault-kapli.github.io/Kapli/sitemap.xml
